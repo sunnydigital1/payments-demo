@@ -1,0 +1,42 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main, release]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  deploy-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.payments-demo.example
+    concurrency: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy (simulated)
+        run: echo "Deploying ${GITHUB_SHA::7} to staging"
+
+  deploy-production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://payments-demo.example
+    concurrency: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy (simulated)
+        run: echo "Deploying ${GITHUB_SHA::7} to production"

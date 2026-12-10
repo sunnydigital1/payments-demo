@@ -1,0 +1,12 @@
+{
+  "name": "payments-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample payments service used to demo Skyline's delivery view. Sample data only.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}
